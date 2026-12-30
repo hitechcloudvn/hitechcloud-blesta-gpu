@@ -1,8 +1,18 @@
+<p align="center"><img src="docs/presentation/images/banner-en.png" alt="HiTechCloud Cloud GPU for Blesta: Blesta packages backed by HiTechCloud Cloud GPU, ordered and renewed for you"></p>
+
 # HiTechCloud Cloud GPU for Blesta
 
-[Tiếng Việt](README.vi.md) · Part of the [HiTechCloud reseller modules for Blesta](https://github.com/hitechcloudvn/hitechcloud-blesta-core)
+**English** · [Tiếng Việt](README.vi.md)
 
-Blesta module **`hitechcloud_gpu`** that resells HiTechCloud Cloud GPU (GPU Instance, NVIDIA B300/DGX B200/DGX H100/DGX Spark, GPU Clusters, AI Platform) from [my.hitechcloud.vn](https://my.hitechcloud.vn) through the public User API. Customers order and pay in Blesta; the module orders the service on your HiTechCloud reseller account and pays it from your account credit.
+Blesta module `hitechcloud_gpu` for companies that resell HiTechCloud: GPU Instance, NVIDIA B300, DGX B200, DGX H100, DGX Spark, GPU Clusters and AI Platform. The customer orders and pays in Blesta; the module orders the service on your [my.hitechcloud.vn](https://my.hitechcloud.vn) account through the public User API and pays it from your credit. Shared code comes from [hitechcloud-blesta-core](https://github.com/hitechcloudvn/hitechcloud-blesta-core) and is already inside the release zip.
+
+**Showcase**: [features, flow, components](docs/presentation/SHOWCASE.md) · **Overview deck**: [PowerPoint](docs/presentation/hitechcloud-blesta-gpu-en.pptx), [PDF](docs/presentation/hitechcloud-blesta-gpu-en.pdf)
+
+<p align="center"><img src="docs/presentation/images/features-en.png" alt="What the Blesta module does: Order from addService; GPU machine power; Renewal; Product import; Real suspension; Upgrade and cancel"></p>
+
+## How it works
+
+<p align="center"><img src="docs/presentation/images/flow-en.png" alt="Service activated → Order sent → Credit payment → GPU delivered"></p>
 
 ## Requirements
 
@@ -10,9 +20,9 @@ Blesta 5.x / 6.x, PHP 8.2+, a my.hitechcloud.vn account with a personal access t
 
 ## Install
 
-1. Download `hitechcloud-blesta-gpu-vX.Y.Z.zip` from [Releases](../../releases) and extract it into `components/modules/` (you get `components/modules/hitechcloud_gpu/` with its dependencies in `vendor/`).
+1. Download `hitechcloud-blesta-gpu-vX.Y.Z.zip` from [Releases](https://github.com/hitechcloudvn/hitechcloud-blesta-gpu/releases) and extract it into `components/modules/` (you get `components/modules/hitechcloud_gpu/` with its dependencies in `vendor/`).
 2. Settings → Company → Modules → Available → install **HiTechCloud Cloud GPU**, then add an account: environment **OTE sandbox** first, token, *pay upstream invoices from account credit*.
-3. On the module's manage page use **Import products** (markup, rounding, currency/rate) — packages are created inactive; review and activate them. Or create a package by hand and pick the HiTechCloud product.
+3. On the module's manage page use **Import products** (markup, rounding, currency/rate); packages are created inactive; review and activate them. Or create a package by hand and pick the HiTechCloud product.
 
 ## Function mapping
 
@@ -22,14 +32,14 @@ Blesta 5.x / 6.x, PHP 8.2+, a my.hitechcloud.vn account with a personal access t
 | Package | HiTechCloud product (picked from the catalogue), optional config options JSON, suspension mode, cancellation mode |
 | `addService` (use_module) | `POST /order/{id}` with the cycle of the package term, hostname and config options, then `POST /invoice/{id}/credit`. If the credit payment fails the upstream ids are kept (nothing is ordered twice), the admin sees an error message and a *Pay upstream invoice* button on the HiTechCloud tab. |
 | `renewService` | `POST /service/{id}/renew` + credit payment; unpaid → error |
-| `suspendService` / `unsuspendService` | Suspends / unsuspends every VM of the service (`POST /service/{id}/vms/{vm}/suspend|unsuspend`). |
+| `suspendService` / `unsuspendService` | Suspends / unsuspends every VM of the service (`POST /service/{id}/vms/{vm}/suspend\|unsuspend`). |
 | `cancelService` | `POST /service/{id}/cancel`, immediate (default) or at end of period |
 | `uncancelService` | Not in the User API → error |
 | `changeServicePackage` | `POST /service/{id}/upgrade` + credit payment |
 | Service info, HiTechCloud tab | Upstream details, VM start / stop / reboot |
 | Import products | Module manage page: creates inactive packages with marked-up prices, one per HiTechCloud cycle (1/3/6 months, 1-5 years) |
 
-## Limitations (honest)
+## Limitations
 
 - Operations the User API does not offer **fail with a clear error** instead of pretending to succeed.
 - The upstream service is billed to your HiTechCloud account when it is created.
@@ -42,3 +52,7 @@ This module was **not** run inside a real Blesta installation: Blesta is commerc
 ## License
 
 MIT
+
+## Project documents
+
+[License](LICENSE) · [Security policy](SECURITY.md) · [Contributing](CONTRIBUTING.md) · [Code of conduct](CODE_OF_CONDUCT.md) · [Support](SUPPORT.md) · [Changelog](CHANGELOG.md)
